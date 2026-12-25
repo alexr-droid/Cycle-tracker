@@ -1497,7 +1497,7 @@
 
           // Для максимальной устанавливаемости на GitHub Pages положите рядом
           // статические manifest.json и sw.js и раскомментируйте:
-          // navigator.serviceWorker?.register('./sw.js').catch(() => {});
+          navigator.serviceWorker?.register('./sw.js').catch(() => {});
         } catch (e) {
           // окружения с ограничениями на Blob/canvas
         }
