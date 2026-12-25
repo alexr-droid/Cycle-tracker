@@ -9,8 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="День цикла" />
   <title>День цикла — Трекер и напоминания</title>
 
-  <!-- Динамический манифест PWA через data-URI будет прикреплён скриптом для автономной установки -->
-  <link id="pwa-manifest" rel="manifest" href="" />
+  <!-- Манифест, apple-touch-icon и manifest-link подставляются скриптом (Blob URL + canvas PNG) -->
 
   <style>
     /* ==========================================================================
@@ -63,7 +62,6 @@
       overflow-x: hidden;
     }
 
-    /* Контейнер mobile-first */
     .app-container {
       width: 100%;
       max-width: 640px;
@@ -75,7 +73,7 @@
     }
 
     /* ==========================================================================
-       ШАПКА ПРИЛОЖЕНИЯ И HERO-КАРТОЧКА ТЕКУЩЕГО ДНЯ
+       ШАПКА
        ========================================================================== */
     .top-bar {
       display: flex;
@@ -139,11 +137,11 @@
       transition: background 0.15s, transform 0.1s;
     }
 
-    .icon-btn:active {
-      transform: scale(0.97);
-    }
+    .icon-btn:active { transform: scale(0.97); }
 
-    /* Карточка главного статуса */
+    /* ==========================================================================
+       HERO
+       ========================================================================== */
     .hero-card {
       background: linear-gradient(155deg, #7c3a58 0%, #59263e 55%, #441c2f 100%);
       color: #ffffff;
@@ -228,7 +226,6 @@
       padding: 0 2px;
     }
 
-    /* Прогресс-бар цикла с маркерами правил */
     .timeline-box {
       margin-top: 20px;
       background: rgba(0, 0, 0, 0.18);
@@ -242,7 +239,10 @@
       font-size: 12px;
       color: rgba(255, 255, 255, 0.82);
       margin-bottom: 10px;
+      gap: 8px;
     }
+
+    .timeline-header > span:nth-child(2) { text-align: center; flex: 1; }
 
     .timeline-track-wrap {
       position: relative;
@@ -301,7 +301,6 @@
       align-items: center;
     }
 
-    /* Кнопка старта нового цикла */
     .new-cycle-btn {
       margin-top: 18px;
       width: 100%;
@@ -322,15 +321,9 @@
       transition: background 0.15s, transform 0.1s;
     }
 
-    .new-cycle-btn:hover {
-      background: var(--coral-hover);
-    }
+    .new-cycle-btn:hover { background: var(--coral-hover); }
+    .new-cycle-btn:active { transform: scale(0.985); }
 
-    .new-cycle-btn:active {
-      transform: scale(0.985);
-    }
-
-    /* Встроенный редактор даты старта */
     .date-edit-drawer {
       margin-top: 12px;
       background: rgba(255, 255, 255, 0.12);
@@ -341,9 +334,7 @@
       gap: 10px;
     }
 
-    .date-edit-drawer.open {
-      display: flex;
-    }
+    .date-edit-drawer.open { display: flex; }
 
     .date-edit-row {
       display: flex;
@@ -364,7 +355,7 @@
     }
 
     /* ==========================================================================
-       ОБЩИЕ КАРТОЧКИ И ЗАГОЛОВКИ СЕКЦИЙ
+       КАРТОЧКИ
        ========================================================================== */
     .card {
       background: var(--bg-card);
@@ -407,7 +398,7 @@
     }
 
     /* ==========================================================================
-       БЛОК «НАПОМИНАНИЯ НА СЕГОДНЯ» И «БЛИЖАЙШИЕ»
+       НАПОМИНАНИЯ
        ========================================================================== */
     .today-card {
       border: 1.5px solid #f0c5bb;
@@ -446,10 +437,7 @@
       flex-shrink: 0;
     }
 
-    .today-item-body {
-      flex: 1;
-      min-width: 0;
-    }
+    .today-item-body { flex: 1; min-width: 0; }
 
     .today-item-title {
       font-weight: 700;
@@ -469,7 +457,6 @@
       margin-top: 3px;
     }
 
-    /* Ближайшие напоминания */
     .upcoming-item {
       display: flex;
       align-items: center;
@@ -502,10 +489,7 @@
       color: var(--text-secondary);
     }
 
-    .upcoming-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .upcoming-info { flex: 1; min-width: 0; }
 
     .upcoming-title {
       font-weight: 600;
@@ -530,7 +514,7 @@
     }
 
     /* ==========================================================================
-       КОНСТРУКТОР ПРАВИЛ ПО ДНЮ ЦИКЛА
+       ПРАВИЛА
        ========================================================================== */
     .btn-primary {
       background: var(--plum-main);
@@ -549,9 +533,7 @@
       transition: background 0.15s;
     }
 
-    .btn-primary:hover {
-      background: var(--plum-dark);
-    }
+    .btn-primary:hover { background: var(--plum-dark); }
 
     .btn-secondary {
       background: var(--bg-subtle);
@@ -580,9 +562,7 @@
       border: 1px solid var(--border-color);
     }
 
-    .rule-form.open {
-      display: flex;
-    }
+    .rule-form.open { display: flex; }
 
     .form-grid-2 {
       display: grid;
@@ -625,7 +605,6 @@
       justify-content: flex-end;
     }
 
-    /* Элемент списка всех правил */
     .rule-card {
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
@@ -682,10 +661,7 @@
       opacity: 0.9;
     }
 
-    .rule-details {
-      flex: 1;
-      min-width: 0;
-    }
+    .rule-details { flex: 1; min-width: 0; }
 
     .rule-title {
       font-weight: 700;
@@ -716,7 +692,6 @@
       flex-shrink: 0;
     }
 
-    /* Переключатель активности (toggle switch) */
     .switch {
       position: relative;
       display: inline-block;
@@ -753,13 +728,8 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
 
-    .switch input:checked + .slider {
-      background-color: var(--plum-main);
-    }
-
-    .switch input:checked + .slider::before {
-      transform: translateX(18px);
-    }
+    .switch input:checked + .slider { background-color: var(--plum-main); }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
 
     .mini-action-btn {
       background: var(--bg-subtle);
@@ -781,7 +751,7 @@
     }
 
     /* ==========================================================================
-       УВЕДОМЛЕНИЯ И КАЛЕНДАРЬ (.ICS)
+       УВЕДОМЛЕНИЯ И КАЛЕНДАРЬ
        ========================================================================== */
     .calendar-actions {
       display: grid;
@@ -819,7 +789,7 @@
     }
 
     /* ==========================================================================
-       ИСТОРИЯ ЦИКЛОВ И РЕЗЕРВНОЕ КОПИРОВАНИЕ
+       ИСТОРИЯ И БЭКАП
        ========================================================================== */
     .history-item {
       display: flex;
@@ -862,7 +832,7 @@
     }
 
     /* ==========================================================================
-       КАСТОМНОЕ МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ И TOAST-УВЕДОМЛЕНИЯ (без alert/confirm)
+       МОДАЛКА И TOAST
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -876,9 +846,7 @@
       z-index: 1000;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       background: #ffffff;
@@ -945,7 +913,6 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
     <header class="top-bar">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">◐</div>
@@ -955,13 +922,12 @@
         </div>
       </div>
       <div class="top-actions">
-        <button type="button" class="icon-btn" id="btnQuickExportIcs" title="Скачать напоминания для календаря">
+        <button type="button" class="icon-btn" id="btnQuickExportIcs" title="Скачать напоминания для календаря" aria-label="Скачать напоминания для календаря в формате .ics">
           📅 .ics
         </button>
       </div>
     </header>
 
-    <!-- ГЛАВНАЯ КАРТОЧКА ТЕКУЩЕГО ДНЯ ЦИКЛА -->
     <section class="hero-card" aria-label="Текущий статус цикла">
       <div class="hero-top">
         <div>
@@ -976,15 +942,14 @@
       <div class="cycle-meta-pills">
         <div class="meta-pill">
           <span>Начало: <strong id="heroStartDate">—</strong></span>
-          <button type="button" id="btnToggleDateEdit">изменить</button>
+          <button type="button" id="btnToggleDateEdit" aria-label="Изменить дату начала цикла">изменить</button>
         </div>
         <div class="meta-pill">
           <span>Средний цикл: <strong id="heroAvgLength">28 дн.</strong></span>
-          <button type="button" id="btnEditDefaultLength" title="Настроить базовую длительность">⚙</button>
+          <button type="button" id="btnEditDefaultLength" title="Настроить базовую длительность" aria-label="Настроить базовую длительность цикла">⚙</button>
         </div>
       </div>
 
-      <!-- Выдвижная панель редактирования даты начала текущего цикла -->
       <div class="date-edit-drawer" id="dateEditDrawer">
         <label for="inputStartDate" style="font-size: 13px; color: rgba(255,255,255,0.9);">
           Укажите фактическую дату 1-го дня текущего цикла:
@@ -997,7 +962,6 @@
         </div>
       </div>
 
-      <!-- Визуальная шкала цикла с точками напоминаний -->
       <div class="timeline-box">
         <div class="timeline-header">
           <span>День 1</span>
@@ -1016,13 +980,11 @@
         </div>
       </div>
 
-      <!-- Главная кнопка начала нового цикла -->
       <button type="button" class="new-cycle-btn" id="btnNewCycleToday">
         <span>✨ Начался новый цикл (Сегодня)</span>
       </button>
     </section>
 
-    <!-- БЛОК: НАПОМИНАНИЯ НА СЕГОДНЯ -->
     <section class="card today-card" id="todaySection">
       <div class="card-header">
         <h2 class="card-title">
@@ -1034,7 +996,6 @@
       <div class="reminder-list" id="todayRemindersList"></div>
     </section>
 
-    <!-- БЛОК: БЛИЖАЙШИЕ ПРЕДСТОЯЩИЕ НАПОМИНАНИЯ -->
     <section class="card">
       <div class="card-header">
         <h2 class="card-title">
@@ -1044,7 +1005,6 @@
       <div class="reminder-list" id="upcomingRemindersList"></div>
     </section>
 
-    <!-- БЛОК: КОНСТРУКТОР ПРАВИЛ ПО ДНЮ ЦИКЛА -->
     <section class="card">
       <div class="card-header">
         <h2 class="card-title">
@@ -1054,13 +1014,12 @@
         <button type="button" class="btn-primary" id="btnOpenAddRule">+ Добавить</button>
       </div>
 
-      <!-- Форма создания / редактирования правила -->
-      <form class="rule-form" id="ruleForm">
+      <form class="rule-form" id="ruleForm" novalidate>
         <input type="hidden" id="ruleEditId" value="" />
         <div class="form-grid-2">
           <div class="field">
             <label for="ruleDayInput">День цикла (1–60) *</label>
-            <input type="number" id="ruleDayInput" min="1" max="60" required placeholder="Например, 5" />
+            <input type="number" id="ruleDayInput" min="1" max="60" step="1" required placeholder="Например, 5" />
           </div>
           <div class="field">
             <label for="ruleTimeInput">Время уведомления *</label>
@@ -1081,11 +1040,9 @@
         </div>
       </form>
 
-      <!-- Список всех правил -->
       <div class="reminder-list" id="allRulesList"></div>
     </section>
 
-    <!-- БЛОК: СИСТЕМНЫЙ КАЛЕНДАРЬ И PUSH-УВЕДОМЛЕНИЯ -->
     <section class="card">
       <div class="card-header">
         <h2 class="card-title">
@@ -1098,6 +1055,7 @@
         </button>
         <p style="margin: 0; font-size: 13px; color: var(--text-secondary);">
           Создаст события на точные даты текущего цикла с сигналом в заданное время — для 100% надёжных системных пушей в Google Календаре или Apple Calendar.
+          Экспортируется <strong>только текущий цикл</strong>; для следующего цикла нужно будет выгрузить .ics повторно.
         </p>
         <div class="notif-row">
           <div>
@@ -1111,7 +1069,6 @@
       </div>
     </section>
 
-    <!-- БЛОК: ИСТОРИЯ ЦИКЛОВ -->
     <section class="card">
       <div class="card-header">
         <h2 class="card-title">
@@ -1122,7 +1079,6 @@
       <div class="reminder-list" id="historyList"></div>
     </section>
 
-    <!-- БЛОК: РЕЗЕРВНОЕ КОПИРОВАНИЕ ДАННЫХ -->
     <section class="card">
       <div class="card-header">
         <h2 class="card-title">
@@ -1140,8 +1096,7 @@
     </section>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ -->
-  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
     <div class="modal-box">
       <h3 class="modal-title" id="confirmModalTitle">Подтверждение</h3>
       <p class="modal-text" id="confirmModalText"></p>
@@ -1153,76 +1108,64 @@
     </div>
   </div>
 
-  <!-- КОНТЕЙНЕР ВСПЛЫВАЮЩИХ СООБЩЕНИЙ -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script>
     /**
      * ==========================================================================
-     * ОДНОФАЙЛОВЫЙ ТРЕКЕР ЦИКЛА С НАПОМИНАНИЯМИ ПО НОМЕРУ ДНЯ ЦИКЛА
-     * Архитектура:
-     * 1. Работа с календарными датами строго без смещения часовых поясов (YYYY-MM-DD).
-     * 2. Состояние хранится в localStorage под ключом 'cycle_day_tracker_v1'.
-     * 3. Генерация валидного файла iCalendar (.ics) с VALARM на текущий цикл.
-     * 4. Фоновый минутный тикер для Web Notifications при открытой вкладке.
+     * ОДНОФАЙЛОВЫЙ ТРЕКЕР ЦИКЛА
+     * Хранилище: localStorage['cycle_day_tracker_v1'].
+     * Сетевых запросов нет. Все даты — строки YYYY-MM-DD, без TZ-сдвигов.
      * ==========================================================================
      */
-
     (function () {
       'use strict';
 
       const STORAGE_KEY = 'cycle_day_tracker_v1';
 
       // ========================================================================
-      // 1. УТИЛИТЫ ДЛЯ РАБОТЫ С КАЛЕНДАРНЫМИ ДАТАМИ (БЕЗ СДВИГОВ ЧАСОВОГО ПОЯСА)
+      // 1. УТИЛИТЫ ДАТ
       // ========================================================================
-
-      /** Возвращает локальную сегодняшнюю дату в формате YYYY-MM-DD */
       function getTodayISO() {
         const now = new Date();
-        const y = now.getFullYear();
-        const m = String(now.getMonth() + 1).padStart(2, '0');
-        const d = String(now.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       }
 
-      /** Парсит строку YYYY-MM-DD в объект Date в локальную полночь */
+      function isValidISODate(s) {
+        return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+      }
+
       function parseISODate(isoStr) {
-        if (!isoStr || typeof isoStr !== 'string') return new Date();
+        if (!isValidISODate(isoStr)) return new Date(NaN);
         const [y, m, d] = isoStr.split('-').map(Number);
-        return new Date(y, (m || 1) - 1, d || 1, 0, 0, 0, 0);
+        return new Date(y, m - 1, d, 0, 0, 0, 0);
       }
 
-      /** Прибавляет N календарных дней к строке YYYY-MM-DD и возвращает YYYY-MM-DD */
       function addDaysISO(isoStr, daysToAdd) {
         const date = parseISODate(isoStr);
+        if (isNaN(date)) return isoStr;
         date.setDate(date.getDate() + daysToAdd);
-        const y = date.getFullYear();
-        const m = String(date.getMonth() + 1).padStart(2, '0');
-        const d = String(date.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
       }
 
-      /** Разница в календарных днях (dateB - dateA) */
       function diffCalendarDays(startISO, endISO) {
         const a = parseISODate(startISO);
         const b = parseISODate(endISO);
-        // Используем UTC для точного подсчёта суток независимо от перехода на летнее/зимнее время
+        if (isNaN(a) || isNaN(b)) return 0;
         const utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
         const utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
         return Math.floor((utcB - utcA) / 86400000);
       }
 
-      /** Форматирование YYYY-MM-DD в читаемый вид на русском (например, "25 дек 2026") */
       function formatReadableDate(isoStr, includeYear = false) {
         const date = parseISODate(isoStr);
+        if (isNaN(date)) return '—';
         const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
         const day = date.getDate();
         const month = months[date.getMonth()];
         return includeYear ? `${day} ${month} ${date.getFullYear()}` : `${day} ${month}`;
       }
 
-      /** Склонение слова "день" */
       function pluralDays(n) {
         const abs = Math.abs(n) % 100;
         const n1 = abs % 10;
@@ -1232,9 +1175,8 @@
         return `${n} дней`;
       }
 
-      /** Экранирование HTML для безопасного рендера пользовательского текста */
       function escapeHTML(str) {
-        return String(str || '')
+        return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
@@ -1242,16 +1184,17 @@
           .replace(/'/g, '&#39;');
       }
 
-      // ========================================================================
-      // 2. УПРАВЛЕНИЕ СОСТОЯНИЕМ И LOCALSTORAGE
-      // ========================================================================
+      function isValidTime(s) {
+        return typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+      }
 
+      // ========================================================================
+      // 2. НОРМАЛИЗАЦИЯ И ХРАНИЛИЩЕ
+      // ========================================================================
       function getDefaultState() {
-        const today = getTodayISO();
         return {
-          currentCycleStart: today,
+          currentCycleStart: getTodayISO(),
           defaultCycleLength: 28,
-          // Массив правил: { id, day, time, title, note, active }
           rules: [
             {
               id: 'rule_sample_1',
@@ -1270,13 +1213,81 @@
               active: true
             }
           ],
-          // ID правил, отмеченных как выполненные в текущем цикле
           completedRuleIds: [],
-          // История: [{ id, startDate, endDate, length }]
           history: [],
-          // Лог отправленных браузерных пушей за день, чтобы не дублировать ('YYYY-MM-DD_ruleId')
           notifiedLog: []
         };
+      }
+
+      function normalizeRule(r) {
+        if (!r || typeof r !== 'object') return null;
+        const day = Math.floor(Number(r.day));
+        if (!Number.isFinite(day) || day < 1 || day > 60) return null;
+        const time = isValidTime(String(r.time || '')) ? String(r.time) : '09:00';
+        const title = String(r.title == null ? '' : r.title).trim().slice(0, 100);
+        if (!title) return null;
+        const note = String(r.note == null ? '' : r.note).trim().slice(0, 200);
+        const id = (typeof r.id === 'string' && r.id.trim()) ? r.id.trim().slice(0, 80) : ('rule_' + Math.random().toString(36).slice(2, 10));
+        const active = r.active !== false;
+        return { id, day, time, title, note, active };
+      }
+
+      function normalizeHistoryItem(h) {
+        if (!h || typeof h !== 'object') return null;
+        if (!isValidISODate(h.startDate) || !isValidISODate(h.endDate)) return null;
+        const length = Math.floor(Number(h.length));
+        if (!Number.isFinite(length) || length < 1 || length > 400) return null;
+        const id = (typeof h.id === 'string' && h.id.trim()) ? h.id.trim().slice(0, 80) : ('cyc_' + Math.random().toString(36).slice(2, 10));
+        return { id, startDate: h.startDate, endDate: h.endDate, length };
+      }
+
+      function normalizeState(raw) {
+        const today = getTodayISO();
+        const out = {
+          currentCycleStart: today,
+          defaultCycleLength: 28,
+          rules: [],
+          completedRuleIds: [],
+          history: [],
+          notifiedLog: []
+        };
+        if (!raw || typeof raw !== 'object') return out;
+
+        if (isValidISODate(raw.currentCycleStart)) {
+          out.currentCycleStart = raw.currentCycleStart > today ? today : raw.currentCycleStart;
+        }
+
+        const dcl = Math.floor(Number(raw.defaultCycleLength));
+        if (Number.isFinite(dcl) && dcl >= 18 && dcl <= 60) out.defaultCycleLength = dcl;
+
+        if (Array.isArray(raw.rules)) {
+          const seen = new Set();
+          raw.rules.forEach(r => {
+            const n = normalizeRule(r);
+            if (n && !seen.has(n.id)) {
+              seen.add(n.id);
+              out.rules.push(n);
+            }
+          });
+        }
+
+        if (Array.isArray(raw.history)) {
+          raw.history.forEach(h => {
+            const n = normalizeHistoryItem(h);
+            if (n) out.history.push(n);
+          });
+        }
+
+        if (Array.isArray(raw.completedRuleIds)) {
+          const ids = new Set(out.rules.map(r => r.id));
+          out.completedRuleIds = raw.completedRuleIds.filter(x => typeof x === 'string' && ids.has(x));
+        }
+
+        if (Array.isArray(raw.notifiedLog)) {
+          out.notifiedLog = raw.notifiedLog.filter(x => typeof x === 'string').slice(-50);
+        }
+
+        return out;
       }
 
       function loadState() {
@@ -1287,15 +1298,7 @@
             saveState(initial);
             return initial;
           }
-          const parsed = JSON.parse(raw);
-          return {
-            currentCycleStart: parsed.currentCycleStart || getTodayISO(),
-            defaultCycleLength: Number(parsed.defaultCycleLength) || 28,
-            rules: Array.isArray(parsed.rules) ? parsed.rules : [],
-            completedRuleIds: Array.isArray(parsed.completedRuleIds) ? parsed.completedRuleIds : [],
-            history: Array.isArray(parsed.history) ? parsed.history : [],
-            notifiedLog: Array.isArray(parsed.notifiedLog) ? parsed.notifiedLog : []
-          };
+          return normalizeState(JSON.parse(raw));
         } catch (err) {
           console.error('Ошибка чтения localStorage:', err);
           return getDefaultState();
@@ -1313,34 +1316,27 @@
       let state = loadState();
 
       // ========================================================================
-      // 3. ВЫЧИСЛЯЕМЫЕ ПОКАЗАТЕЛИ ЦИКЛА
+      // 3. ВЫЧИСЛЯЕМЫЕ ПОКАЗАТЕЛИ
       // ========================================================================
-
-      /** Текущий день цикла: разница календарных дней между сегодня и датой начала + 1 */
       function getCurrentCycleDay() {
         const diff = diffCalendarDays(state.currentCycleStart, getTodayISO());
         return Math.max(1, diff + 1);
       }
 
-      /** Средняя длительность цикла по истории или базовая настройка */
       function getAverageCycleLength() {
-        const validCycles = state.history.filter(c => c.length >= 15 && c.length <= 60);
-        if (validCycles.length === 0) {
-          return state.defaultCycleLength || 28;
-        }
-        const sum = validCycles.reduce((acc, item) => acc + Number(item.length), 0);
-        return Math.round(sum / validCycles.length);
+        const valid = state.history.filter(c => c.length >= 15 && c.length <= 60);
+        if (valid.length === 0) return state.defaultCycleLength || 28;
+        const sum = valid.reduce((acc, item) => acc + Number(item.length), 0);
+        return Math.round(sum / valid.length);
       }
 
-      /** Рассчитывает точную календарную дату для указанного номера дня текущего цикла */
       function getDateForCycleDay(cycleDay) {
         return addDaysISO(state.currentCycleStart, Number(cycleDay) - 1);
       }
 
       // ========================================================================
-      // 4. UI-УВЕДОМЛЕНИЯ (TOAST) И МОДАЛЬНЫЕ ОКНА (ВМЕСТО ALERT/CONFIRM)
+      // 4. TOAST И МОДАЛКА (С FOCUS TRAP)
       // ========================================================================
-
       function showToast(message) {
         const container = document.getElementById('toastContainer');
         const toast = document.createElement('div');
@@ -1356,11 +1352,13 @@
 
       function openConfirmModal({ title, text, confirmLabel = 'Подтвердить', extraHTML = '', onConfirm }) {
         const backdrop = document.getElementById('confirmModal');
+        const modalBox = backdrop.querySelector('.modal-box');
         const titleEl = document.getElementById('confirmModalTitle');
         const textEl = document.getElementById('confirmModalText');
         const extraEl = document.getElementById('confirmModalExtra');
         const btnConfirm = document.getElementById('btnModalConfirm');
         const btnCancel = document.getElementById('btnModalCancel');
+        const previouslyFocused = document.activeElement;
 
         titleEl.textContent = title;
         textEl.textContent = text;
@@ -1376,46 +1374,164 @@
 
         backdrop.classList.add('open');
 
-        const cleanup = () => {
-          backdrop.classList.remove('open');
-          btnConfirm.onclick = null;
-          btnCancel.onclick = null;
+        const keyHandler = (e) => {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            cleanup();
+            return;
+          }
+          if (e.key === 'Tab') {
+            const focusables = Array.from(
+              modalBox.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
+            ).filter(el => !el.disabled && el.offsetParent !== null);
+            if (focusables.length === 0) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
         };
 
+        function cleanup() {
+          backdrop.classList.remove('open');
+          document.removeEventListener('keydown', keyHandler);
+          btnConfirm.onclick = null;
+          btnCancel.onclick = null;
+          backdrop.onclick = null;
+          if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+            try { previouslyFocused.focus(); } catch (_) {}
+          }
+        }
+
+        document.addEventListener('keydown', keyHandler);
         btnCancel.onclick = cleanup;
-        backdrop.onclick = (e) => {
-          if (e.target === backdrop) cleanup();
-        };
+        backdrop.onclick = (e) => { if (e.target === backdrop) cleanup(); };
         btnConfirm.onclick = () => {
           const shouldClose = onConfirm ? onConfirm(extraEl) : true;
           if (shouldClose !== false) cleanup();
         };
+
+        setTimeout(() => {
+          const firstInput = modalBox.querySelector('input, select, textarea');
+          if (firstInput) firstInput.focus();
+          else btnConfirm.focus();
+        }, 40);
       }
 
       // ========================================================================
-      // 5. РЕНДЕРИНГ ВСЕХ СЕКЦИЙ ИНТЕРФЕЙСА
+      // 5. ИКОНКИ (CANVAS → PNG DATA URL) + PWA-МАНИФЕСТ
       // ========================================================================
+      const _iconCache = {};
+      function getIconDataURL(size) {
+        if (_iconCache[size]) return _iconCache[size];
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const r = size * 0.22;
 
+          ctx.fillStyle = '#7c3a58';
+          ctx.beginPath();
+          ctx.moveTo(r, 0);
+          ctx.arcTo(size, 0, size, size, r);
+          ctx.arcTo(size, size, 0, size, r);
+          ctx.arcTo(0, size, 0, 0, r);
+          ctx.arcTo(0, 0, size, 0, r);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = '#e06d53';
+          ctx.lineWidth = Math.max(2, size * 0.085);
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size * 0.27, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(size / 2, size * 0.23, Math.max(2, size * 0.065), 0, Math.PI * 2);
+          ctx.fill();
+
+          const url = canvas.toDataURL('image/png');
+          _iconCache[size] = url;
+          return url;
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function attachEmbeddedPWAManifest() {
+        try {
+          const manifest = {
+            name: 'День цикла — Трекер и напоминания',
+            short_name: 'День цикла',
+            description: 'Локальный трекер дня цикла с напоминаниями по номеру дня',
+            start_url: './',
+            scope: './',
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#faf7f5',
+            theme_color: '#7c3a58',
+            lang: 'ru',
+            icons: [
+              { src: getIconDataURL(192), sizes: '192x192', type: 'image/png', purpose: 'any' },
+              { src: getIconDataURL(512), sizes: '512x512', type: 'image/png', purpose: 'any' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(blob);
+
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = manifestUrl;
+          document.head.appendChild(link);
+
+          const appleIcon = document.createElement('link');
+          appleIcon.rel = 'apple-touch-icon';
+          appleIcon.href = getIconDataURL(192);
+          document.head.appendChild(appleIcon);
+
+          // Для максимальной устанавливаемости на GitHub Pages положите рядом
+          // статические manifest.json и sw.js и раскомментируйте:
+          // navigator.serviceWorker?.register('./sw.js').catch(() => {});
+        } catch (e) {
+          // окружения с ограничениями на Blob/canvas
+        }
+      }
+
+      // ========================================================================
+      // 6. РЕНДЕР
+      // ========================================================================
       function renderApp() {
         const todayISO = getTodayISO();
         const currentDay = getCurrentCycleDay();
         const avgLength = getAverageCycleLength();
 
-        // 1. Шапка / Hero-карточка
         document.getElementById('heroCycleDay').textContent = currentDay;
         document.getElementById('heroStartDate').textContent = formatReadableDate(state.currentCycleStart, true);
         document.getElementById('heroAvgLength').textContent = `${avgLength} дн.`;
-        document.getElementById('inputStartDate').value = state.currentCycleStart;
-        document.getElementById('inputStartDate').max = todayISO;
+        const inputStart = document.getElementById('inputStartDate');
+        inputStart.value = state.currentCycleStart;
+        inputStart.max = todayISO;
 
-        // Прогресс-бар цикла
-        const maxScaleDay = Math.max(avgLength, currentDay);
-        const progressPercent = Math.min(100, Math.max(3, Math.round((currentDay / avgLength) * 100)));
+        // Прогресс
+        const overdue = currentDay > avgLength;
+        const progressPercent = overdue
+          ? 100
+          : Math.min(100, Math.max(3, Math.round((currentDay / avgLength) * 100)));
         document.getElementById('timelineFill').style.width = `${progressPercent}%`;
-        document.getElementById('timelineProgressText').textContent = `День ${currentDay} из ~${avgLength}`;
-        document.getElementById('timelineEndLabel').textContent = `День ${avgLength}`;
+        document.getElementById('timelineProgressText').textContent = overdue
+          ? `День ${currentDay} • цикл длиннее среднего`
+          : `День ${currentDay} из ~${avgLength}`;
+        document.getElementById('timelineEndLabel').textContent = overdue
+          ? `~${avgLength} дн.`
+          : `День ${avgLength}`;
 
-        // Маркеры правил на шкале цикла
+        const maxScaleDay = Math.max(avgLength, currentDay);
         const activeRules = state.rules.filter(r => r.active);
         document.getElementById('timelineActiveCount').textContent = `${activeRules.length} активн.`;
 
@@ -1433,7 +1549,7 @@
           }
         });
 
-        // 2. Блок «Напоминания на сегодня»
+        // Сегодня
         const todayRules = activeRules
           .filter(r => Number(r.day) === currentDay)
           .sort((a, b) => a.time.localeCompare(b.time));
@@ -1455,7 +1571,7 @@
                   data-action="toggle-complete"
                   data-id="${escapeHTML(rule.id)}"
                   ${isDone ? 'checked' : ''}
-                  aria-label="Выполнено в этом цикле"
+                  aria-label="Выполнено в этом цикле: ${escapeHTML(rule.title)}"
                 />
                 <div class="today-item-body">
                   <div class="today-item-title">${escapeHTML(rule.title)}</div>
@@ -1468,7 +1584,7 @@
           }).join('');
         }
 
-        // 3. Блок «Ближайшие предстоящие напоминания в этом цикле»
+        // Ближайшие
         const upcomingRules = activeRules
           .filter(r => Number(r.day) > currentDay)
           .sort((a, b) => Number(a.day) - Number(b.day) || a.time.localeCompare(b.time))
@@ -1498,7 +1614,7 @@
           }).join('');
         }
 
-        // 4. Полный список правил (отсортированный по номеру дня цикла)
+        // Все правила
         const sortedAllRules = [...state.rules].sort(
           (a, b) => Number(a.day) - Number(b.day) || a.time.localeCompare(b.time)
         );
@@ -1528,13 +1644,13 @@
                 </div>
                 <div class="rule-controls">
                   <label class="switch" title="Включить или выключить правило">
-                    <input type="checkbox" data-action="toggle-rule" data-id="${escapeHTML(rule.id)}" ${rule.active ? 'checked' : ''} />
+                    <input type="checkbox" data-action="toggle-rule" data-id="${escapeHTML(rule.id)}" ${rule.active ? 'checked' : ''} aria-label="Активно: ${escapeHTML(rule.title)}" />
                     <span class="slider"></span>
                   </label>
-                  <button type="button" class="mini-action-btn" data-action="edit-rule" data-id="${escapeHTML(rule.id)}" title="Редактировать">
+                  <button type="button" class="mini-action-btn" data-action="edit-rule" data-id="${escapeHTML(rule.id)}" title="Редактировать" aria-label="Редактировать правило">
                     ✎
                   </button>
-                  <button type="button" class="mini-action-btn delete" data-action="delete-rule" data-id="${escapeHTML(rule.id)}" title="Удалить">
+                  <button type="button" class="mini-action-btn delete" data-action="delete-rule" data-id="${escapeHTML(rule.id)}" title="Удалить" aria-label="Удалить правило">
                     ✕
                   </button>
                 </div>
@@ -1543,7 +1659,7 @@
           }).join('');
         }
 
-        // 5. История циклов
+        // История
         document.getElementById('historyCountBadge').textContent = state.history.length;
         const historyEl = document.getElementById('historyList');
         if (state.history.length === 0) {
@@ -1557,7 +1673,7 @@
               </div>
               <div style="display: flex; align-items: center; gap: 8px;">
                 <span class="history-len">${pluralDays(item.length)}</span>
-                <button type="button" class="mini-action-btn delete" data-action="delete-history" data-id="${escapeHTML(item.id)}" title="Удалить запись">
+                <button type="button" class="mini-action-btn delete" data-action="delete-history" data-id="${escapeHTML(item.id)}" title="Удалить запись" aria-label="Удалить запись из истории">
                   ✕
                 </button>
               </div>
@@ -1569,10 +1685,8 @@
       }
 
       // ========================================================================
-      // 6. ОБРАБОТЧИКИ ДЕЙСТВИЙ ПОЛЬЗОВАТЕЛЯ
+      // 7. СОБЫТИЯ
       // ========================================================================
-
-      // Начать новый цикл сегодня
       document.getElementById('btnNewCycleToday').addEventListener('click', () => {
         const todayISO = getTodayISO();
         if (state.currentCycleStart === todayISO) {
@@ -1607,15 +1721,13 @@
         });
       });
 
-      // Открытие/закрытие панели редактирования даты начала цикла
       document.getElementById('btnToggleDateEdit').addEventListener('click', () => {
         document.getElementById('dateEditDrawer').classList.toggle('open');
       });
 
-      // Сохранение изменённой даты начала текущего цикла
       document.getElementById('btnSaveStartDate').addEventListener('click', () => {
         const val = document.getElementById('inputStartDate').value;
-        if (!val) {
+        if (!isValidISODate(val)) {
           showToast('Выберите корректную дату');
           return;
         }
@@ -1623,24 +1735,42 @@
           showToast('Дата начала цикла не может быть в будущем');
           return;
         }
-        state.currentCycleStart = val;
-        saveState(state);
-        document.getElementById('dateEditDrawer').classList.remove('open');
-        renderApp();
-        showToast(`Дата начала обновлена: ${formatReadableDate(val, true)}`);
+        if (val === state.currentCycleStart) {
+          document.getElementById('dateEditDrawer').classList.remove('open');
+          return;
+        }
+
+        const applyChange = () => {
+          state.currentCycleStart = val;
+          state.completedRuleIds = [];
+          saveState(state);
+          document.getElementById('dateEditDrawer').classList.remove('open');
+          renderApp();
+          showToast(`Дата начала обновлена: ${formatReadableDate(val, true)}`);
+        };
+
+        if (state.completedRuleIds.length > 0) {
+          openConfirmModal({
+            title: 'Изменить дату начала цикла?',
+            text: 'Дата начала цикла изменится. Все отметки о выполнении напоминаний будут сброшены.',
+            confirmLabel: 'Изменить и сбросить отметки',
+            onConfirm: applyChange
+          });
+        } else {
+          applyChange();
+        }
       });
 
-      // Настройка базовой длительности цикла (используется, если история ещё пуста)
       document.getElementById('btnEditDefaultLength').addEventListener('click', () => {
         openConfirmModal({
           title: 'Базовая длительность цикла',
           text: 'Укажите среднюю длительность вашего цикла (в днях) для отображения шкалы прогресса, пока в истории недостаточно завершённых циклов:',
           confirmLabel: 'Сохранить',
-          extraHTML: `<input type="number" id="modalLengthInput" min="18" max="60" value="${state.defaultCycleLength}" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid #eadfe2; font-size:16px;" />`,
+          extraHTML: `<input type="number" id="modalLengthInput" min="18" max="60" step="1" value="${state.defaultCycleLength}" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid #eadfe2; font-size:16px;" />`,
           onConfirm: (extraEl) => {
             const input = extraEl.querySelector('#modalLengthInput');
-            const num = Number(input.value);
-            if (!num || num < 18 || num > 60) {
+            const num = Math.floor(Number(input.value));
+            if (!Number.isFinite(num) || num < 18 || num > 60) {
               showToast('Введите число от 18 до 60');
               return false;
             }
@@ -1653,7 +1783,6 @@
         });
       });
 
-      // Форма добавления / редактирования правила
       const ruleForm = document.getElementById('ruleForm');
       const btnOpenAddRule = document.getElementById('btnOpenAddRule');
 
@@ -1692,13 +1821,17 @@
       ruleForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const editId = document.getElementById('ruleEditId').value;
-        const day = Number(document.getElementById('ruleDayInput').value);
+        const day = Math.floor(Number(document.getElementById('ruleDayInput').value));
         const time = document.getElementById('ruleTimeInput').value || '09:00';
         const title = document.getElementById('ruleTitleInput').value.trim();
         const note = document.getElementById('ruleNoteInput').value.trim();
 
-        if (!day || day < 1 || day > 60) {
+        if (!Number.isFinite(day) || day < 1 || day > 60) {
           showToast('Укажите день цикла от 1 до 60');
+          return;
+        }
+        if (!isValidTime(time)) {
+          showToast('Некорректное время');
           return;
         }
         if (!title) {
@@ -1729,7 +1862,6 @@
         renderApp();
       });
 
-      // Делегирование кликов по спискам (чекбокс выполнения, вкл/выкл правила, редактирование, удаление)
       document.addEventListener('click', (e) => {
         const target = e.target.closest('[data-action]');
         if (!target) return;
@@ -1798,21 +1930,40 @@
       });
 
       // ========================================================================
-      // 7. ГЕНЕРАЦИЯ И СКАЧИВАНИЕ ICALENDAR (.ICS) ДЛЯ СИСТЕМНОГО КАЛЕНДАРЯ
+      // 8. ICS-ЭКСПОРТ С FOLDING
       // ========================================================================
-
       function escapeICS(str) {
-        return String(str || '')
+        return String(str == null ? '' : str)
           .replace(/\\/g, '\\\\')
           .replace(/;/g, '\\;')
           .replace(/,/g, '\\,')
           .replace(/\r?\n/g, '\\n');
       }
 
+      function foldICSLine(line) {
+        const encoder = new TextEncoder();
+        const bytes = encoder.encode(line);
+        if (bytes.length <= 75) return line;
+        const chunks = [];
+        let i = 0;
+        let first = true;
+        while (i < bytes.length) {
+          const limit = first ? 75 : 74; // первая строка: 75 байт; продолжение: " " + 74
+          let end = Math.min(i + limit, bytes.length);
+          // не разрывать многобайтовый UTF-8 (байты 0x80–0xBF — продолжения)
+          while (end > i && end < bytes.length && (bytes[end] & 0xC0) === 0x80) end--;
+          const chunk = bytes.slice(i, end);
+          chunks.push(new TextDecoder().decode(chunk));
+          i = end;
+          first = false;
+        }
+        return chunks.map((c, idx) => (idx === 0 ? c : ' ' + c)).join('\r\n');
+      }
+
       function formatICSLocalDateTime(isoDate, timeStr) {
-        const cleanDate = isoDate.replace(/-/g, '');
+        const clean = isoDate.replace(/-/g, '');
         const [hh = '09', mm = '00'] = (timeStr || '09:00').split(':');
-        return `${cleanDate}T${hh.padStart(2, '0')}${mm.padStart(2, '0')}00`;
+        return `${clean}T${hh.padStart(2, '0')}${mm.padStart(2, '0')}00`;
       }
 
       function exportCurrentCycleToICS() {
@@ -1825,7 +1976,7 @@
         const now = new Date();
         const dtStamp = now.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 
-        const lines = [
+        const rawLines = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
           'PRODID:-//CycleDayTracker//RU//EN',
@@ -1837,7 +1988,6 @@
           const eventDateISO = getDateForCycleDay(rule.day);
           const dtStart = formatICSLocalDateTime(eventDateISO, rule.time);
 
-          // Длительность события в календаре — 15 минут
           const [hh = '09', mm = '00'] = (rule.time || '09:00').split(':');
           const endDateObj = parseISODate(eventDateISO);
           endDateObj.setHours(Number(hh), Number(mm) + 15, 0, 0);
@@ -1851,7 +2001,7 @@
           ];
           if (rule.note) descParts.push(`Заметка: ${rule.note}`);
 
-          lines.push(
+          rawLines.push(
             'BEGIN:VEVENT',
             `UID:cycle-${state.currentCycleStart}-${rule.id}@cycledaytracker`,
             `DTSTAMP:${dtStamp}`,
@@ -1868,9 +2018,11 @@
           );
         });
 
-        lines.push('END:VCALENDAR');
+        rawLines.push('END:VCALENDAR');
 
-        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const folded = rawLines.map(foldICSLine).join('\r\n');
+
+        const blob = new Blob([folded], { type: 'text/calendar;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
@@ -1887,9 +2039,8 @@
       document.getElementById('btnQuickExportIcs').addEventListener('click', exportCurrentCycleToICS);
 
       // ========================================================================
-      // 8. WEB NOTIFICATIONS API (БРАУЗЕРНЫЕ УВЕДОМЛЕНИЯ ПРИ ОТКРЫТОЙ ВКЛАДКЕ)
+      // 9. УВЕДОМЛЕНИЯ
       // ========================================================================
-
       function updateNotificationStatusUI() {
         const statusEl = document.getElementById('notifStatusText');
         if (!('Notification' in window)) {
@@ -1908,66 +2059,103 @@
         }
       }
 
+      async function showSystemNotification(title, body) {
+        const options = {
+          body,
+          icon: getIconDataURL(192) || undefined,
+          badge: getIconDataURL(192) || undefined,
+          tag: title
+        };
+        try {
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg && typeof reg.showNotification === 'function') {
+              await reg.showNotification(title, options);
+              return true;
+            }
+          }
+        } catch (e) { /* fallback ниже */ }
+        try {
+          new Notification(title, options);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
       document.getElementById('btnRequestNotif').addEventListener('click', async () => {
         if (!('Notification' in window)) {
           showToast('Ваш браузер не поддерживает Web Notifications. Используйте экспорт в .ics');
           return;
         }
         if (Notification.permission === 'granted') {
-          new Notification('Трекер цикла: проверка связи', {
-            body: `Сегодня ${getCurrentCycleDay()}-й день цикла. Уведомления работают!`
-          });
+          await showSystemNotification('Трекер цикла: проверка связи',
+            `Сегодня ${getCurrentCycleDay()}-й день цикла. Уведомления работают!`);
           showToast('Тестовое уведомление отправлено');
           return;
         }
-        const permission = await Notification.requestPermission();
+        let permission;
+        try {
+          permission = await Notification.requestPermission();
+        } catch (e) {
+          permission = 'denied';
+        }
         updateNotificationStatusUI();
         if (permission === 'granted') {
-          new Notification('Уведомления включены', {
-            body: `Сегодня ${getCurrentCycleDay()}-й день цикла.`
-          });
+          await showSystemNotification('Уведомления включены',
+            `Сегодня ${getCurrentCycleDay()}-й день цикла.`);
           showToast('Браузерные уведомления разрешены');
         } else {
           showToast('Разрешение не получено. Вы всегда можете экспортировать события в .ics');
         }
       });
 
-      // Фоновая проверка каждую минуту, не наступило ли время сегодняшнего напоминания
+      // Окно срабатывания: [ruleMin, ruleMin + 15]. Помечаем отправку per-day per-rule.
       function checkScheduledWebNotifications() {
         if (!('Notification' in window) || Notification.permission !== 'granted') return;
 
         const now = new Date();
         const todayISO = getTodayISO();
         const currentDay = getCurrentCycleDay();
-        const currentHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+
+        let stateChanged = false;
 
         state.rules.forEach(rule => {
           if (!rule.active) return;
           if (Number(rule.day) !== currentDay) return;
-          if (rule.time !== currentHHMM) return;
+          const [rH, rM] = rule.time.split(':').map(Number);
+          if (!Number.isFinite(rH) || !Number.isFinite(rM)) return;
+          const ruleMin = rH * 60 + rM;
+          if (nowMin < ruleMin || nowMin > ruleMin + 15) return;
 
           const logKey = `${todayISO}_${rule.id}`;
           if (state.notifiedLog.includes(logKey)) return;
 
           state.notifiedLog.push(logKey);
-          // Храним только последние 50 записей лога
           if (state.notifiedLog.length > 50) {
             state.notifiedLog = state.notifiedLog.slice(-50);
           }
-          saveState(state);
+          stateChanged = true;
 
-          new Notification(`День ${rule.day} цикла • ${rule.title}`, {
-            body: rule.note || 'Запланированное напоминание по дню цикла'
-          });
+          showSystemNotification(
+            `День ${rule.day} цикла • ${rule.title}`,
+            rule.note || 'Запланированное напоминание по дню цикла'
+          );
         });
+
+        if (stateChanged) saveState(state);
       }
 
       setInterval(checkScheduledWebNotifications, 20000);
+      setTimeout(checkScheduledWebNotifications, 1500);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkScheduledWebNotifications();
+      });
 
       // ========================================================================
-      // 9. ЭКСПОРТ И ИМПОРТ РЕЗЕРВНОЙ КОПИИ В JSON
+      // 10. JSON ЭКСПОРТ/ИМПОРТ
       // ========================================================================
-
       document.getElementById('btnExportJson').addEventListener('click', () => {
         const payload = JSON.stringify(state, null, 2);
         const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
@@ -1995,22 +2183,18 @@
         reader.onload = (event) => {
           try {
             const imported = JSON.parse(event.target.result);
-            if (!imported || typeof imported !== 'object' || !Array.isArray(imported.rules)) {
+            if (!imported || typeof imported !== 'object') {
               throw new Error('Неверный формат файла');
             }
+            const normalized = normalizeState(imported);
+
             openConfirmModal({
               title: 'Восстановить данные из файла?',
-              text: `Найдено правил: ${imported.rules.length}, записей в истории: ${(imported.history || []).length}. Текущие данные на этом устройстве будут заменены.`,
+              text: `Будет восстановлено: правил — ${normalized.rules.length}, записей в истории — ${normalized.history.length}. Текущие данные на этом устройстве будут заменены.`,
               confirmLabel: 'Восстановить',
               onConfirm: () => {
-                state = {
-                  currentCycleStart: imported.currentCycleStart || getTodayISO(),
-                  defaultCycleLength: Number(imported.defaultCycleLength) || 28,
-                  rules: imported.rules,
-                  completedRuleIds: Array.isArray(imported.completedRuleIds) ? imported.completedRuleIds : [],
-                  history: Array.isArray(imported.history) ? imported.history : [],
-                  notifiedLog: []
-                };
+                state = normalized;
+                state.notifiedLog = [];
                 saveState(state);
                 renderApp();
                 showToast('Данные успешно восстановлены');
@@ -2026,36 +2210,11 @@
       });
 
       // ========================================================================
-      // 10. АВТОНОМНЫЙ PWA-МАНИФЕСТ И ИКОНКА ЧЕРЕЗ DATA-URI
+      // 11. ИНИЦИАЛИЗАЦИЯ
       // ========================================================================
-      function attachEmbeddedPWAManifest() {
-        try {
-          const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#7c3a58"/><circle cx="96" cy="96" r="52" fill="none" stroke="#e06d53" stroke-width="16"/><circle cx="96" cy="44" r="12" fill="#ffffff"/></svg>`;
-          const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-          const manifestObj = {
-            name: 'День цикла — Трекер и напоминания',
-            short_name: 'День цикла',
-            start_url: '.',
-            display: 'standalone',
-            background_color: '#faf7f5',
-            theme_color: '#7c3a58',
-            icons: [
-              { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml' },
-              { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml' }
-            ]
-          };
-          const manifestHref = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
-          document.getElementById('pwa-manifest').setAttribute('href', manifestHref);
-        } catch (e) {
-          // Игнорируем в средах с ограничениями на data-URI
-        }
-      }
-
-      // Инициализация при загрузке
       attachEmbeddedPWAManifest();
       renderApp();
     })();
   </script>
 </body>
 </html>
-```
